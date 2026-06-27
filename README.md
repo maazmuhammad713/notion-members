@@ -23,7 +23,6 @@ cp .env.example .env
 ```env
 GOOGLE_EMAIL=you@gmail.com
 GOOGLE_PASSWORD=yourpassword
-TOTP_SECRET=             # optional — only set if your Google account uses an Authenticator app for 2FA
 ```
 
 ## Running
@@ -34,7 +33,9 @@ Make sure Chrome is fully closed before starting, then:
 npm start
 ```
 
-**First run:** A Chrome window opens and signs in via Google OAuth. If your account uses 2FA via an Authenticator app, set `TOTP_SECRET` to the base32 secret key and the script generates the TOTP code automatically. After login the session is saved to `.session/` on disk.
+**First run:** A Chrome window opens and signs in via Google OAuth. After login the session is saved to `.session/` on disk.
+
+**TOTP / 2FA:** The code includes a commented-out TOTP implementation using the `otpauth` library (`src/index.ts`). It was not activated because Google recognized the test machine as a trusted device and skipped the 2FA prompt during login, making it impossible to test end-to-end. The implementation is there and ready to enable.
 
 **Subsequent runs:** The saved session is reused with no login prompt.
 

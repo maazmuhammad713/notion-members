@@ -2,7 +2,7 @@ import { chromium, BrowserContext, Page } from "playwright";
 import * as dotenv from "dotenv";
 import * as fs from "fs";
 import * as path from "path";
-import * as OTPAuth from "otpauth";
+// import * as OTPAuth from "otpauth";
 
 dotenv.config();
 
@@ -23,7 +23,7 @@ async function isLoggedIn(page: Page): Promise<boolean> {
   ]).catch(() => false);
 }
 
-async function loginWithGoogle(page: Page, email: string, password: string, totpSecret?: string) {
+async function loginWithGoogle(page: Page, email: string, password: string /*, totpSecret?: string */) {
   await page.goto("https://www.notion.so/login");
   await page.getByRole("button", { name: /Google/i }).waitFor({ state: "visible" });
   const [popup] = await Promise.all([
@@ -37,14 +37,12 @@ async function loginWithGoogle(page: Page, email: string, password: string, totp
   await popup.getByLabel("Enter your password").waitFor({ state: "visible" });
   await popup.getByLabel("Enter your password").fill(password);
   await popup.getByRole("button", { name: "Next" }).click();
-
-  if (totpSecret) {
-    const totp = new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(totpSecret) });
-    await popup.getByLabel("Enter code").waitFor({ state: "visible", timeout: 30_000 });
-    await popup.getByLabel("Enter code").fill(totp.generate());
-    await popup.getByRole("button", { name: "Next" }).click();
-  }
-
+  // if (totpSecret) {
+  //   const totp = new OTPAuth.TOTP({ secret: OTPAuth.Secret.fromBase32(totpSecret) });
+  //   await popup.getByLabel("Enter code").waitFor({ state: "visible", timeout: 30_000 });
+  //   await popup.getByLabel("Enter code").fill(totp.generate());
+  //   await popup.getByRole("button", { name: "Next" }).click();
+  // }
   await popup.waitForEvent("close", { timeout: 60_000 });
   await page.waitForURL(/notion\.com/, { timeout: 30_000 });
   await page.locator(".notion-sidebar-switcher").waitFor({ state: "visible", timeout: 30_000 });
@@ -129,8 +127,7 @@ async function scrapeMembers(page: Page): Promise<Member[]> {
 async function main() {
   const email = process.env.GOOGLE_EMAIL;
   const password = process.env.GOOGLE_PASSWORD;
-  const totpSecret = process.env.TOTP_SECRET || undefined;
-
+  // const totpSecret = process.env.TOTP_SECRET || undefined;
   if (!email || !password) {
     console.error("GOOGLE_EMAIL and GOOGLE_PASSWORD are required.");
     process.exit(1);
@@ -154,7 +151,8 @@ async function main() {
 
     if (!loggedIn) {
       console.log("No session found. Signing in via Google...");
-      await loginWithGoogle(page, email, password, totpSecret);
+      await loginWithGoogle(page, email, password /*, totpSecret */);
+
       console.log("Signed in. Session saved for future runs.");
     } else {
       console.log("Session found. Skipping login.");
