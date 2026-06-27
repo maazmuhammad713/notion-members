@@ -1,0 +1,19 @@
+{
+  "name": "notion-members",
+  "version": "1.0.0",
+  "description": "Retrieve Notion workspace members via browser automation",
+  "scripts": {
+    "start": "ts-node src/index.ts"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "otpauth": "^9.5.1",
+    "playwright": "^1.61.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
