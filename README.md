@@ -57,7 +57,7 @@ Members are printed to stdout as JSON and saved to `members.json`:
 ]
 ```
 
-A screenshot of the members page is saved to `screenshots/members.png`.
+A screenshot of the members page is saved to `screenshots/members.png`. A screen recording of the full automation run is also included in the `screenshots/` folder.
 
 > **Note:** Notion renders the members list as a virtualized table. The scraper scrolls incrementally to load all rows, but very large workspaces (hundreds of members) may need additional scroll iterations.
 
